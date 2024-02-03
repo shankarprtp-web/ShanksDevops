@@ -1,3 +1,3 @@
-variable "spn-clientid" {}
-variable  "spn-client-secret" {}
+variable "spn-client-id" {}
+variable "spn-client-secret" {}
 variable  "spn-tenant-id" {}
