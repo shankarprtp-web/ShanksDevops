@@ -9,8 +9,24 @@ terraform {
 
 provider "azurerm" {
     features {}
-    subscription_id = "d8efdfd9-3541-4c99-b27e-f29aa4d0af63"
-    client_id     = var.spn-client-id
-    client_secret = var.spn-client-secret
-    tenant_id     = var.spn-tenant-id
+    subscription_id = var.subscription-id
+    client_id       = var.spn-client-id
+    client_secret   = var.spn-client-secret
+    tenant_id       = var.spn-tenant-id
+}
+
+# Run Azure CLI command to log in
+resource "null_resource" "az_login" {
+  provisioner "local-exec" {
+    command = "az login --service-principal -u ${var.spn-client-id} -p ${var.spn-client-secret} --tenant ${var.spn-tenant-id} --subscription ${var.subscription-id}"
+  }
+}
+
+# Run Azure CLI command to set the context to another subscription
+resource "null_resource" "switch_subscription" {
+  depends_on = [null_resource.az_login]
+  
+  provisioner "local-exec" {
+    command = "az account set --subscription ${var.subscription-id}"
+  }
 }
