@@ -13,3 +13,19 @@ provider "azurerm" {
     client_id       = var.spn-client-id
     tenant_id       = var.spn-tenant-id
 }
+
+# Run Azure CLI command to log in
+resource "null_resource" "az_login" {
+  provisioner "local-exec" {
+    command = "az login --service-principal -u ${var.spn-client-id} --tenant ${var.spn-tenant-id}"
+  }
+}
+
+# Run Azure CLI command to set the context to another subscription
+resource "null_resource" "switch_subscription" {
+  depends_on = [null_resource.az_login]
+  
+  provisioner "local-exec" {
+    command = "az account set --subscription ${var.subscription-id}"
+  }
+}
