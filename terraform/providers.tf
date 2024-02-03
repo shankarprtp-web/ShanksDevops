@@ -11,13 +11,14 @@ provider "azurerm" {
     features {}
     subscription_id = var.subscription-id
     client_id       = var.spn-client-id
+    client_secret   = var.spn-client-secret
     tenant_id       = var.spn-tenant-id
 }
 
 # Run Azure CLI command to log in
 resource "null_resource" "az_login" {
   provisioner "local-exec" {
-    command = "az login --service-principal -u ${var.spn-client-id} --tenant ${var.spn-tenant-id}"
+    command = "az login --service-principal -u ${var.spn-client-id} -p ${var.spn-client-secret} --tenant ${var.spn-tenant-id}"
   }
 }
 
