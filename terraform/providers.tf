@@ -18,7 +18,7 @@ provider "azurerm" {
 # Run Azure CLI command to log in
 resource "null_resource" "az_login" {
   provisioner "local-exec" {
-    command = "az login --service-principal -u ${var.spn-client-id} -p ${var.spn-client-secret} --tenant ${var.spn-tenant-id} --subscription ${var.subscription-id}"
+    command = "az login --service-principal -u ${var.spn-client-id} -p ${var.spn-client-secret} --tenant ${var.spn-tenant-id}"
   }
 }
 
