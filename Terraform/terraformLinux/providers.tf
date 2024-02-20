@@ -17,6 +17,7 @@ provider "azurerm" {
   client_id       = var.spn-client-id
   client_secret   = var.spn-client-secret
   tenant_id       = var.spn-tenant-id
+  skip_provider_registration = true
 }
 
 # Run Azure CLI command to log in
