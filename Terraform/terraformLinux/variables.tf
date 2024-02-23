@@ -1,0 +1,11 @@
+variable "spn-client-id" {}
+variable  "spn-client-secret" {}
+variable  "spn-tenant-id" {}
+variable  "subscription-id" {}
+variable  "resourcegroupName" {}
+variable  "vnetresourcegroupName" {}
+variable  "location" {}
+variable  "vnetName" {}
+variable  "subnetName" {}
+variable  "vmName" {}
+variable  "userName" {}
